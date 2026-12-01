@@ -15,30 +15,41 @@
     {
       "description": "The Renovate validator CI runs.",
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yaml$/"],
-      "matchStrings": ["--package renovate@(?<currentValue>[0-9.]+)"],
+      "managerFilePatterns": [
+        "/^\\.github/workflows/ci\\.yaml$/"
+      ],
+      "matchStrings": [
+        "--package renovate@(?<currentValue>[0-9.]+)"
+      ],
       "depNameTemplate": "renovate",
       "datasourceTemplate": "npm"
     },
     {
       "description": "The peercheck release pinned in check.yaml.",
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/check\\.yaml$/"],
-      "matchStrings": ["PEERCHECK_VERSION: (?<currentValue>v[0-9.]+)"],
+      "managerFilePatterns": [
+        "/^\\.github/workflows/check\\.yaml$/"
+      ],
+      "matchStrings": [
+        "PEERCHECK_VERSION: (?<currentValue>v[0-9.]+)"
+      ],
       "depNameTemplate": "oscrx/dn42-operator",
       "datasourceTemplate": "github-tags"
     }
   ],
   "packageRules": [
     {
-      "description": "Action digests and minor bumps are safe to take unattended once CI is green.",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "description": "Everything Renovate updates here (action digests, the Renovate validator in ci.yaml) merges unattended once the required checks are green.",
+      "matchPackageNames": [
+        "*"
+      ],
       "automerge": true
     },
     {
       "description": "See the peercheck note above.",
-      "matchPackageNames": ["oscrx/dn42-operator"],
+      "matchPackageNames": [
+        "oscrx/dn42-operator"
+      ],
       "automerge": false
     }
   ]
