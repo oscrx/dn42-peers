@@ -7,8 +7,7 @@
   ],
   "description": [
     "Actions are pinned to commit SHAs. A tag is mutable, and check.yaml runs with the repo's token on every PR, so a retagged action must not land here without a commit. Renovate keeps the SHAs current.",
-    "platformAutomerge hands the merge to GitHub once the required checks are green; the main ruleset marks them required.",
-    "peercheck is the gate itself, so a new version (which can change what passes) is reviewed by hand, never automerged."
+    "platformAutomerge hands the merge to GitHub once the required checks are green; the main ruleset marks them required."
   ],
   "platformAutomerge": true,
   "customManagers": [
@@ -39,18 +38,11 @@
   ],
   "packageRules": [
     {
-      "description": "Everything Renovate updates here (action digests, the Renovate validator in ci.yaml) merges unattended once the required checks are green.",
+      "description": "Everything Renovate updates here (action digests, the Renovate validator, peercheck) merges unattended once the required checks are green. A new peercheck is first exercised after the merge: by the daily run on main and the next peer PR.",
       "matchPackageNames": [
         "*"
       ],
       "automerge": true
-    },
-    {
-      "description": "See the peercheck note above.",
-      "matchPackageNames": [
-        "oscrx/dn42-operator"
-      ],
-      "automerge": false
     }
   ]
 }
