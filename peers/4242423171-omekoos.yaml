@@ -1,0 +1,10 @@
+# AS4242423171, submitted through autopeer.
+apiVersion: dn42.oscarr.nl/v1alpha1
+kind: DN42Peer
+metadata:
+  name: omekoos
+spec:
+  asn: 4242423171
+  listenPort: 23171
+  neighbor: fe80::3171
+  publicKey: br9zCul+Tdp0GaPwErCAjvQ3KqYeYgqKgMBeiBBF7nc=
