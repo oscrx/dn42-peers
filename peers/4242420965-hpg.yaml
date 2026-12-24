@@ -1,0 +1,11 @@
+# AS4242420965, submitted through autopeer.
+apiVersion: dn42.oscarr.nl/v1alpha1
+kind: DN42Peer
+metadata:
+  name: hpg
+spec:
+  asn: 4242420965
+  endpoint: ams.nl.dn42.hpg.nz:23818
+  listenPort: 20965
+  neighbor: fe80::111
+  publicKey: h/nl/hlV4dNoAEB9J8qKx89Pz+ef20FBUe0nMq21wlo=
